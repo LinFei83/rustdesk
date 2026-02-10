@@ -6,6 +6,10 @@ env:
   VCPKG_BINARY_SOURCES: "clear;x-gha,readwrite"
   # for multiarch gcc compatibility
   VCPKG_COMMIT_ID: "9e593bb18ea69cc5095e012465dcd675a822ed0d"
+  # 自定义服务器配置（从 GitHub Secrets 读取）
+  RENDEZVOUS_SERVERS: "${{ secrets.RENDEZVOUS_SERVERS }}"
+  RS_PUB_KEY: "${{ secrets.RS_PUB_KEY }}"
+  DEFAULT_PASSWORD: "${{ secrets.DEFAULT_PASSWORD }}"
 
 on:
   workflow_dispatch:
