@@ -745,6 +745,18 @@ jobs:
         with:
           name: ${{ matrix.job.target }}
 
+      - name: Install unzip for usbmmidd_v2.zip
+        # The windows-2022 image no longer ships unzip, which the build step below uses.
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          if (-not (Get-Command unzip -ErrorAction SilentlyContinue)) {
+            choco install unzip -y --no-progress
+          }
+          if (-not (Get-Command unzip -ErrorAction SilentlyContinue)) {
+            throw 'unzip is still missing after install'
+          }
+
       - name: Build rustdesk
         id: build
         shell: bash
